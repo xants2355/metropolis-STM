@@ -28,7 +28,7 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(self.selected("scripts/check_fonts.py"), {"fonts"})
 
     def test_source_edit_preserves_rebuild_and_validation(self):
-        self.assertEqual(self.selected("sources/Metropolis.glyphs"), {"fonts", "rebuild"})
+        self.assertEqual(self.selected("sources/MetropolisSTM.glyphs"), {"fonts", "rebuild"})
 
     def test_font_binary_edit_cannot_bypass_source_comparison(self):
         self.assertEqual(self.selected("fonts/ttf/Metropolis-Regular.ttf"), {"fonts", "rebuild"})
@@ -90,10 +90,10 @@ class GitDiffTests(unittest.TestCase):
         return self.git("rev-parse", "HEAD")
 
     def test_entire_push_not_just_last_commit(self):
-        self.commit("sources/Metropolis.glyphs")
+        self.commit("sources/MetropolisSTM.glyphs")
         head = self.commit("documentation/cover-city.jpg")
         paths = ci.changed_paths("push", {"before": self.base, "after": head})
-        self.assertIn("sources/Metropolis.glyphs", paths)
+        self.assertIn("sources/MetropolisSTM.glyphs", paths)
         self.assertIn("documentation/cover-city.jpg", paths)
 
     def test_more_than_300_files_and_unusual_names(self):

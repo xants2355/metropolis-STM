@@ -1,5 +1,5 @@
-ROMAN := sources/Metropolis.glyphs
-ITALIC := sources/Metropolis-Italic.glyphs
+ROMAN := sources/MetropolisSTM.glyphs
+ITALIC := sources/MetropolisSTM-Italic.glyphs
 
 all: static ttf variable webfonts
 

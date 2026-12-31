@@ -60,8 +60,8 @@ cd specimen && bun run start
 Open `localhost:8080` to work on the site. The build copies the variable WOFF2s
 from `fonts/webfonts/` into `specimen/src/fonts/`.
 
-The site workflow publishes to [GitHub Pages](https://sitapix.github.io/metropolis/)
-after pushes to `main` that change the site, its build recipe, or its two variable
+The site workflow publishes to GitHub Pages, once Pages is enabled for the
+repository with GitHub Actions as its source, after pushes to `main` that change the site, its build recipe, or its two variable
 WOFF2s. It skips specimen documentation and static webfonts. `.bun-version`
 pins Bun for CI; the package cache follows that version and `specimen/bun.lock`.
 The [specimen README](../specimen/README.md) describes the changes to Specimen

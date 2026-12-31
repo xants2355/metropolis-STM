@@ -28,11 +28,12 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	font-size: 1.3rem;
+	font-size: clamp(1.05rem, 5vw, 1.3rem);
+	white-space: nowrap;
 	letter-spacing: -0.01em;
 	text-decoration: none;
 
-	--wght: 800;
+	--wght: 700;
 
 	transition: font-variation-settings var(--t) var(--ease-out);
 }
@@ -112,6 +113,13 @@
 
 	.topbar-actions {
 		margin-left: auto;
+	}
+}
+
+/* The narrowest phones: the hero has the same Download button. */
+@media (max-width: 380px) {
+	.topbar-actions .btn {
+		display: none;
 	}
 }
 
@@ -230,8 +238,8 @@
 	justify-content: center;
 	max-width: 100%;
 
-	/* At 900 the word is about 4.4em wide; 18vw keeps that inside a phone. */
-	font-size: clamp(3.2rem, 18vw, 12.5rem);
+	/* At 700 the name is about 6.9em wide; 13vw keeps that inside a phone. */
+	font-size: clamp(2.4rem, 13vw, 12.5rem);
 	line-height: 0.95;
 	letter-spacing: -0.035em;
 	white-space: nowrap;
@@ -346,7 +354,7 @@
 .pg-readout-num {
 	font-size: 1.6rem;
 
-	--wght: 800;
+	--wght: 700;
 }
 
 .pg-readout-name {
@@ -368,19 +376,13 @@
 	caret-color: var(--accent);
 }
 
-.pg-text.ss01,
-.pg-text.ss01 * {
-	font-feature-settings: "ss01";
-}
-
-.pg-text.tnum,
-.pg-text.tnum * {
-	font-feature-settings: "tnum";
-}
-
-.pg-text.ss01.tnum,
-.pg-text.ss01.tnum * {
-	font-feature-settings: "ss01", "tnum";
+/* main.js sets --features to the OpenType features that are switched on. */
+.pg-text,
+.pg-text *,
+.feature-demo,
+.card-zero .card-glyph,
+.card-zero .card-sample {
+	font-feature-settings: var(--features, normal);
 }
 
 .pg-stage:focus-within {
@@ -402,7 +404,7 @@
 
 .snaps {
 	display: grid;
-	grid-template-columns: repeat(9, 1fr);
+	grid-template-columns: repeat(5, 1fr);
 	gap: 4px;
 }
 
@@ -478,9 +480,7 @@
 	gap: var(--space-4);
 }
 
-.ss01-demo {
-	font-feature-settings: "ss01";
-
+.feature-demo {
 	--wght: 700;
 }
 
@@ -585,8 +585,10 @@
 }
 
 .w-sample {
-	font-size: clamp(1.6rem, 4.2vw, 3.6rem);
-	line-height: 1.1;
+	font-size: clamp(1.45rem, 4.2vw, 3.6rem);
+
+	/* Tall enough that overflow: hidden does not cut the descenders. */
+	line-height: 1.25;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -667,16 +669,19 @@
 	box-shadow: var(--shadow);
 }
 
-.card-ss01 {
+.card-ss01,
+.card-ss02 {
 	grid-column: span 5;
 }
 
-.card-tnum {
+.card-tnum,
+.card-zero {
 	grid-column: span 7;
 }
 
 .card-head {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-3);
@@ -718,6 +723,11 @@
 	font-feature-settings: "ss01";
 }
 
+.card-ss02.is-on .card-glyph,
+.card-ss02.is-on .card-sample {
+	font-feature-settings: "ss02";
+}
+
 .card-tnum.is-on .ledger {
 	font-feature-settings: "tnum";
 }
@@ -749,7 +759,7 @@
 }
 
 .ledger-total td {
-	--wght: 800;
+	--wght: 700;
 }
 
 .ledger-total {
@@ -810,10 +820,22 @@
 
 @media (max-width: 900px) {
 	.card-ss01,
+	.card-ss02,
+	.card-zero,
 	.card-tnum,
 	.card-bracket,
 	.card-italic {
 		grid-column: span 12;
+	}
+}
+
+@media (max-width: 380px) {
+	.card {
+		padding: var(--space-5) var(--space-4);
+	}
+
+	.card-zero .segmented span {
+		padding: 0 var(--space-3);
 	}
 }
 
@@ -925,10 +947,16 @@
 	--wght: 600;
 }
 
-/* Metropolis: ascender 795, cap height 687, x-height 517, descender 205, on a
+/* Metropolis STM: ascender 699, cap height 687, x-height 517, descender 172, on a
    line box whose baseline sits one em from the top. */
 .g-line-asc {
-	top: calc(16px + var(--F) * 0.205);
+	top: calc(16px + var(--F) * 0.301);
+}
+
+/* The ascender is only 12 units above the caps, so its label goes left. */
+.g-line-asc::after {
+	right: auto;
+	left: 8px;
 }
 
 .g-line-cap {
@@ -945,7 +973,7 @@
 }
 
 .g-line-desc {
-	top: calc(16px + var(--F) * 1.205);
+	top: calc(16px + var(--F) * 1.172);
 }
 
 .g-code {
@@ -1065,7 +1093,7 @@
 	line-height: 0.95;
 	letter-spacing: -0.02em;
 
-	--wght: 900;
+	--wght: 700;
 }
 
 .get-copy {
@@ -1151,12 +1179,12 @@
 }
 
 .footer-mark {
-	font-size: clamp(3.5rem, 15vw, 13rem);
+	font-size: clamp(2.4rem, 13vw, 11rem);
 	line-height: 1.05;
 	letter-spacing: -0.04em;
 	color: var(--surface-2);
 
-	--wght: 900;
+	--wght: 700;
 
 	white-space: nowrap;
 }

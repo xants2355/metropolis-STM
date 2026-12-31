@@ -10,7 +10,7 @@
 	{% comment %} Each letter carries its own weight; main.js swells the ones nearest the pointer. {% endcomment %}
 	<h1 class="hero-word" id="hero-word" aria-label="{{ content.hero }}">
 		{%- assign letters = content.hero | split: "" -%}
-		{%- for l in letters -%}<span class="hero-letter" aria-hidden="true">{{ l }}</span>{%- endfor -%}
+		{%- for l in letters -%}<span class="hero-letter" aria-hidden="true">{% if l == " " %}&nbsp;{% else %}{{ l }}{% endif %}</span>{%- endfor -%}
 	</h1>
 
 	<p class="hero-tagline">{{ content.tagline }}</p>

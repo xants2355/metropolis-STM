@@ -1,10 +1,10 @@
-# Metropolis specimen
+# Metropolis STM specimen
 
-An interactive specimen for Metropolis. The hero word swells toward the pointer.
-The playground has a weight slider with the nine named stops, an Animate
-button, size, line height, letter spacing, alignment, the `ss01` and `tnum`
-switches, four colour schemes, and a Copy link button that reopens the same
-setting. Below it are the nine weights, live demos of the OpenType features and
+An interactive specimen for Metropolis STM. The hero word swells toward the pointer.
+The playground has a weight slider from 300 to 700 with the five named stops, an
+Animate button, size, line height, letter spacing, alignment, the `ss01`, `ss02`
+and `tnum` switches, a choice of zero, four colour schemes, and a Copy link
+button that reopens the same setting. Below it are the five weights, live demos of the OpenType features and
 the bracketed `$ ¢`, a filterable glyph grid with a metrics inspector, and a
 searchable language list.
 
@@ -17,16 +17,17 @@ cd specimen && bun run start  # serve at localhost:8080 with live reload
 into `src/fonts/`, so they are not committed twice. `bun run start` needs them
 to be there already, which `make specimen` arranges.
 
-Published to [sitapix.github.io/metropolis](https://sitapix.github.io/metropolis/)
-by `.github/workflows/pages.yml`, which deploys with `actions/deploy-pages` and
-needs no secret. Upstream's `docs/github_pages_auto_deploy.md` described a
+`.github/workflows/pages.yml` publishes the site to GitHub Pages once Pages is
+enabled for the repository, with GitHub Actions as its source. It deploys with
+`actions/deploy-pages` and needs no secret. The original Metropolis specimen is at
+[sitapix.github.io/metropolis](https://sitapix.github.io/metropolis/). Upstream's `docs/github_pages_auto_deploy.md` described a
 deploy-key flow instead; it is dropped, since following it would mean creating a
 write-scoped SSH key for nothing.
 
 ## What this is
 
 [Specimen Builder](https://github.com/markboulton/specimen-builder) by Mark
-Boulton, vendored here and configured for Metropolis. It is built on
+Boulton, vendored here and configured for Metropolis STM. It is built on
 [Specimen Skeleton](https://github.com/googlefonts/specimen-skeleton), which
 reads the font's `fvar` table and generates the `@font-face` rules, the named
 instances, the axis ranges and the character set that the page is built from.
@@ -79,7 +80,7 @@ Three smaller changes: `build` and `start` run `fontdata` first, since
 nothing renders until the generated CSS exists and it is not committed;
 `fontdata.json` keeps its hand-edited order and style labels across a
 regenerate, because the generator used to overwrite them and derives "unknown"
-from a filename like `Metropolis[wght].woff2`; and husky is gone, because
+from a filename like `MetropolisSTM[wght].woff2`; and husky is gone, because
 husky 3 installs its pre-commit hook into the enclosing repository, which from
 here is the font repository.
 
@@ -105,9 +106,10 @@ are not committed. `fontdata.json` is, because its order and its style labels
 are hand-edited; the generator carries them across but does not carry `name`,
 which `fonts.css` keys off.
 
-The 270-language list in `site.js` came from
-[hyperglot](https://github.com/rosettatype/hyperglot):
+The 276-language list in `site.js` came from
+[hyperglot](https://github.com/rosettatype/hyperglot) 0.8.2, with its default
+settings. The roman and the italic give the same list:
 
 ```sh
-hyperglot 'fonts/variable/Metropolis[wght].ttf'
+hyperglot 'fonts/variable/MetropolisSTM[wght].ttf'
 ```

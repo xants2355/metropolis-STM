@@ -47,7 +47,7 @@
 		"ios_saf >= 11.2",
 		"samsung >= 8.2"
 	],
-	"description": "Digital type specimen for Metropolis, built with Specimen Builder.",
+	"description": "Digital type specimen for Metropolis STM, built with Specimen Builder.",
 	"engines": {
 		"node": ">=16"
 	},

@@ -61,8 +61,8 @@ make check    # Check the built fonts
 
 The [development notes](./documentation/development.md) and the
 [changes from r11](./documentation/changes-from-r11.md) come from the original
-project. The specimen site and the artwork in this repository still show the
-original Metropolis.
+project. The [specimen site](./specimen/) shows Metropolis STM. The artwork
+in `documentation/` still shows the original Metropolis.
 
 ## Credits
 

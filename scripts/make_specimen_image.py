@@ -11,8 +11,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 import uharfbuzz as hb
 
-ROMAN = "fonts/variable/Metropolis[wght].ttf"
-ITALIC = "fonts/variable/Metropolis-Italic[wght].ttf"
+ROMAN = "fonts/variable/MetropolisSTM[wght].ttf"
+ITALIC = "fonts/variable/MetropolisSTM-Italic[wght].ttf"
 OUT = "documentation"
 PHOTO = os.path.join(OUT, "cover-city.jpg")
 

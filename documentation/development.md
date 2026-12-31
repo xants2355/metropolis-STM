@@ -9,15 +9,15 @@ The pinned dependencies are in [`requirements.txt`](../requirements.txt).
 | Path | Contents |
 |---|---|
 | `sources/` | Roman and italic Glyphs sources |
-| `fonts/otf/` | 18 static OTFs |
-| `fonts/ttf/` | 18 static TTFs |
-| `fonts/variable/` | Roman and italic variable TTFs, `wght` 100-900 |
-| `fonts/webfonts/` | 20 WOFF2s, including both variable fonts |
+| `fonts/otf/` | 10 static OTFs |
+| `fonts/ttf/` | 10 static TTFs |
+| `fonts/variable/` | Roman and italic variable TTFs, `wght` 300-700 |
+| `fonts/webfonts/` | 12 WOFF2s, including both variable fonts |
 | `scripts/` | Build, postprocessing and validation scripts |
 | `specimen/` | Interactive specimen site |
 | `documentation/` | Specimen artwork and technical notes |
 
-Each source has Thin, Regular and Black masters and nine named instances.
+Each source has Thin, Regular and Black masters and nine named instances, five of them exported.
 The sources contain 373 glyphs: 361 export and 333 have Unicode values.
 The UPM is 1000. The roman masters contain 7381, 7523 and 6934 kerning pairs.
 

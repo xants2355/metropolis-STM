@@ -16,13 +16,15 @@ import sys
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables import ttProgram
 from fontTools.otlLib.builder import buildStatTable
+from fontTools.varLib import instancer
 
 ELIDABLE = 0x2
 
+# The family offers five weights. Thin and Black stay in the sources as
+# masters for interpolation, so the axis is limited to the range on offer.
 WEIGHTS = [
-    (100, "Thin"), (200, "ExtraLight"), (300, "Light"), (400, "Regular"),
-    (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold"),
-    (900, "Black"),
+    (300, "Light"), (400, "Regular"), (500, "Medium"), (600, "SemiBold"),
+    (700, "Bold"),
 ]
 
 def stat_axes(is_italic):
@@ -37,7 +39,7 @@ def stat_axes(is_italic):
         italic = dict(tag="ital", name="Italic", ordering=1,
                       values=[dict(value=1, name="Italic")])
     else:
-        # Elided: "Metropolis Regular", not "Metropolis Roman Regular".
+        # Elided: "Metropolis STM Regular", not "Metropolis STM Roman Regular".
         italic = dict(tag="ital", name="Italic", ordering=1,
                       values=[dict(value=0, name="Roman", flags=ELIDABLE, linkedValue=1)])
     return [weight, italic]
@@ -82,12 +84,14 @@ def smart_dropout(font):
 def main(paths):
     for path in paths:
         font = TTFont(path)
+        lightest, heaviest = WEIGHTS[0][0], WEIGHTS[-1][0]
+        font = instancer.instantiateVariableFont(font, {"wght": (lightest, heaviest)})
         is_italic = bool(font["OS/2"].fsSelection & 1)
         family = font["name"].getDebugName(1)
 
         buildStatTable(font, stat_axes(is_italic), elidedFallbackName=2)
 
-        # Nine weights exceed what name1/name2 can express.
+        # Five weights exceed what name1/name2 can express.
         set_name(font, 16, family)
         set_name(font, 17, "Italic" if is_italic else "Regular")
         # Variable PostScript name prefix.

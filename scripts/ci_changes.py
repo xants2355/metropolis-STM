@@ -13,8 +13,8 @@ NON_BUILD_SCRIPTS = {
     "scripts/extend_charset.py", "scripts/add_tabular_figures.py",
 }
 VARIABLE_WEBFONTS = {
-    "fonts/webfonts/Metropolis[wght].woff2",
-    "fonts/webfonts/Metropolis-Italic[wght].woff2",
+    "fonts/webfonts/MetropolisSTM[wght].woff2",
+    "fonts/webfonts/MetropolisSTM-Italic[wght].woff2",
 }
 ARTWORK_INPUTS = {
     "scripts/make_specimen_image.py", "make/artwork.mk",

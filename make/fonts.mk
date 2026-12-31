@@ -28,10 +28,10 @@ ttf:
 
 variable:
 	@mkdir -p fonts/variable
-	$(VENV)/fontmake -g $(ROMAN)  -o variable $(TTF_FILTERS) --output-path 'fonts/variable/Metropolis[wght].ttf'
-	$(VENV)/fontmake -g $(ITALIC) -o variable $(TTF_FILTERS) --output-path 'fonts/variable/Metropolis-Italic[wght].ttf'
+	$(VENV)/fontmake -g $(ROMAN)  -o variable $(TTF_FILTERS) --output-path 'fonts/variable/MetropolisSTM[wght].ttf'
+	$(VENV)/fontmake -g $(ITALIC) -o variable $(TTF_FILTERS) --output-path 'fonts/variable/MetropolisSTM-Italic[wght].ttf'
 	@# fontmake emits STAT with no axis values and no ital axis.
-	$(VENV)/python scripts/postprocess_vf.py 'fonts/variable/Metropolis[wght].ttf' 'fonts/variable/Metropolis-Italic[wght].ttf'
+	$(VENV)/python scripts/postprocess_vf.py 'fonts/variable/MetropolisSTM[wght].ttf' 'fonts/variable/MetropolisSTM-Italic[wght].ttf'
 
 webfonts:
 	$(VENV)/python scripts/make_webfonts.py

@@ -17,5 +17,5 @@ dist/
 # hyperglot language-coverage cache
 .hyperglot-cache
 
-# local test fonts and backups
+# local working files
 test-build/

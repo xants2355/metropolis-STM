@@ -54,10 +54,10 @@ for path in files:
         bad("carries Mac name records")
     if os2.fsType != 0:
         bad(f"fsType {os2.fsType} restricts embedding")
-    # Style linking: every weight-400 italic belongs to the family "Metropolis",
+    # Style linking: every weight-400 italic belongs to the family "Metropolis STM",
     # or Windows finds no Italic for Regular.
     if not variable and os2.fsSelection & 1 and os2.usWeightClass == 400:
-        if (name.getDebugName(1), name.getDebugName(2)) != ("Metropolis", "Italic"):
+        if (name.getDebugName(1), name.getDebugName(2)) != ("Metropolis STM", "Italic"):
             bad(f"Italic named {name.getDebugName(1)!r} / {name.getDebugName(2)!r}")
 
     # Coverage.

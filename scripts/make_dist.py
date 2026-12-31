@@ -49,13 +49,13 @@ def members(paths):
 
 
 def build(version, suffix, paths, date_time):
-    name = f"Metropolis-{version}{suffix}.zip"
+    name = f"MetropolisSTM-{version}{suffix}.zip"
     path = os.path.join(OUT, name)
     count = 0
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for member in sorted(members(paths)):
             info = zipfile.ZipInfo(
-                f"Metropolis-{version}/{member}", date_time=date_time)
+                f"MetropolisSTM-{version}/{member}", date_time=date_time)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             with open(member, "rb") as f:

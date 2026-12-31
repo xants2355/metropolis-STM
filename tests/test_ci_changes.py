@@ -31,16 +31,16 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(self.selected("sources/MetropolisSTM.glyphs"), {"fonts", "rebuild"})
 
     def test_font_binary_edit_cannot_bypass_source_comparison(self):
-        self.assertEqual(self.selected("fonts/ttf/Metropolis-Regular.ttf"), {"fonts", "rebuild"})
+        self.assertEqual(self.selected("fonts/ttf/MetropolisSTM-Regular.ttf"), {"fonts", "rebuild"})
 
     def test_variable_font_edit_also_refreshes_artwork(self):
-        self.assertEqual(self.selected("fonts/variable/Metropolis[wght].ttf"),
+        self.assertEqual(self.selected("fonts/variable/MetropolisSTM[wght].ttf"),
                          {"fonts", "rebuild", "artwork"})
 
     def test_only_site_variable_webfonts_rebuild_the_site(self):
-        self.assertEqual(self.selected("fonts/webfonts/Metropolis-Regular.woff2"),
+        self.assertEqual(self.selected("fonts/webfonts/MetropolisSTM-Regular.woff2"),
                          {"fonts", "rebuild"})
-        self.assertEqual(self.selected("fonts/webfonts/Metropolis[wght].woff2"),
+        self.assertEqual(self.selected("fonts/webfonts/MetropolisSTM[wght].woff2"),
                          {"fonts", "rebuild", "site"})
 
     def test_site_recipe_and_runtime_do_not_rebuild_fonts(self):

@@ -1,12 +1,12 @@
 [
     {
-        "name": "Metropolis-Regular",
-        "selector": "metropolis-regular",
+        "name": "MetropolisSTM-Regular",
+        "selector": "metropolisstm-regular",
         "style": "Roman"
     },
     {
-        "name": "Metropolis-Italic",
-        "selector": "metropolis-italic",
+        "name": "MetropolisSTM-Italic",
+        "selector": "metropolisstm-italic",
         "style": "Italic"
     }
 ]

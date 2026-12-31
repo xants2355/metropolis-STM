@@ -140,7 +140,7 @@ const patchNamedVariations = fontPath => {
 
 // `fontdata.json` is meant to be hand-edited -- the order sets the font tree and
 // the tester dropdown, and the style is guessed from the filename, so
-// `Metropolis[wght].woff2` comes out as "unknown" -- but a regenerate overwrites
+// `MetropolisSTM[wght].woff2` comes out as "unknown" -- but a regenerate overwrites
 // it. Carry the committed order and style across, keyed by selector. `name` is
 // deliberately not carried: fonts.css and the FontFaceObserver in main.js both
 // key off it, so an edited one silently fails to load.

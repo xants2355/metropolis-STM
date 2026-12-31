@@ -8,7 +8,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const fontClasses = fontData.map(f => f.selector);
 const [ROMAN, ITALIC] = fontClasses;
 
-if (!(window.CSS && CSS.supports("font-variation-settings", '"wght" 100'))) {
+if (!(window.CSS && CSS.supports("font-variation-settings", '"wght" 400'))) {
 	document.documentElement.classList.add("no-variable");
 }
 
@@ -130,6 +130,10 @@ const weightName = w => {
 	return `≈ ${nearest.name}`;
 };
 
+/* The font's own weight range, which the build writes on the slider. */
+const WGHT_MIN = Number($("#pg-wght").min);
+const WGHT_RANGE = Number($("#pg-wght").max) - WGHT_MIN;
+
 /* Hero: letters swell toward the pointer; idle, a wave rolls through. ----- */
 
 const heroWord = $(".hero-word");
@@ -146,13 +150,13 @@ if (heroWord && letters.length) {
 	const targetFor = (i, t) => {
 		if (focus !== null) {
 			const d = i + 0.5 - focus;
-			return 100 + 800 * Math.exp(-(d * d) / 2.2);
+			return WGHT_MIN + WGHT_RANGE * Math.exp(-(d * d) / 2.2);
 		}
 		if (reduceMotion.matches) return 400;
 		// Idle: a soft wave sweeps back and forth across the word.
 		const centre = (Math.sin(t / 1400) * 0.5 + 0.5) * (n + 4) - 2;
 		const d = i + 0.5 - centre;
-		return 250 + 550 * Math.exp(-(d * d) / 3);
+		return WGHT_MIN + 0.85 * WGHT_RANGE * Math.exp(-(d * d) / 3);
 	};
 
 	const frame = t => {
@@ -221,6 +225,19 @@ const sampleChips = $$(".chip[data-sample]", pg);
 const samples = $$("p", $("#samples").content).map(p => p.textContent);
 const playBtn = $(".btn-play", pg);
 
+/* Dotted already replaces slashed in the font, so the zero is one choice. */
+const ZERO_FEATURES = { plain: null, slashed: "zero", dotted: "ss04" };
+const featureSettings = s =>
+	[
+		s.ss01 && "ss01",
+		s.ss02 && "ss02",
+		s.tnum && "tnum",
+		ZERO_FEATURES[s.zero]
+	]
+		.filter(Boolean)
+		.map(tag => `"${tag}"`)
+		.join(", ") || "normal";
+
 const DEFAULTS = {
 	wght: Number(wght.defaultValue),
 	style: ROMAN,
@@ -230,7 +247,9 @@ const DEFAULTS = {
 	tracking: 0,
 	align: "left",
 	ss01: false,
+	ss02: false,
 	tnum: false,
+	zero: "plain",
 	scheme: "paper",
 	sample: 0
 };
@@ -269,8 +288,7 @@ const render = () => {
 	text.style.setProperty("--align", state.align);
 	text.classList.remove(...fontClasses);
 	text.classList.add(state.style);
-	text.classList.toggle("ss01", state.ss01);
-	text.classList.toggle("tnum", state.tnum);
+	text.style.setProperty("--features", featureSettings(state));
 	stage.dataset.scheme = state.scheme;
 
 	for (const [key, unit] of [
@@ -288,7 +306,9 @@ const render = () => {
 	setRadio("style", state.style);
 	setRadio("align", state.align);
 	setRadio("scheme", state.scheme);
+	setRadio("zero", state.zero);
 	form.elements.ss01.checked = state.ss01;
+	form.elements.ss02.checked = state.ss02;
 	form.elements.tnum.checked = state.tnum;
 
 	sampleChips.forEach((chip, i) => {
@@ -307,6 +327,7 @@ const KEYS = {
 	tracking: "t",
 	align: "a",
 	scheme: "c",
+	zero: "z",
 	sample: "x"
 };
 let urlTimer;
@@ -324,6 +345,7 @@ const writeUrl = () => {
 		}
 		if (state.style === ITALIC) p.set("i", "1");
 		if (state.ss01) p.set("ss01", "1");
+		if (state.ss02) p.set("ss02", "1");
 		if (state.tnum) p.set("tnum", "1");
 		const qs = p.toString();
 		history.replaceState(
@@ -353,8 +375,10 @@ const readUrl = () => {
 		state.align = p.get("a");
 	if (["paper", "ink", "citrus", "cobalt"].includes(p.get("c")))
 		state.scheme = p.get("c");
+	if (["slashed", "dotted"].includes(p.get("z"))) state.zero = p.get("z");
 	if (p.get("i") === "1") state.style = ITALIC;
 	state.ss01 = p.get("ss01") === "1";
+	state.ss02 = p.get("ss02") === "1";
 	state.tnum = p.get("tnum") === "1";
 };
 
@@ -501,10 +525,20 @@ for (const row of $$(".w-row")) {
 
 /* Features --------------------------------------------------------------- */
 
-for (const card of $$('[data-demo="ss01"], [data-demo="tnum"]')) {
+for (const card of $$(
+	'[data-demo="ss01"], [data-demo="ss02"], [data-demo="tnum"]'
+)) {
 	const box = $('input[type="checkbox"]', card);
 	box.addEventListener("change", () =>
 		card.classList.toggle("is-on", box.checked)
+	);
+}
+
+for (const r of $$('input[name="f-zero"]')) {
+	r.addEventListener("change", () =>
+		r
+			.closest(".card")
+			.style.setProperty("--features", featureSettings({ zero: r.value }))
 	);
 }
 

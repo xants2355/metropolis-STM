@@ -479,7 +479,7 @@
 	border: 2px solid var(--line);
 	font-size: 1rem;
 
-	--wght: 750;
+	--wght: 700;
 
 	transition: transform var(--t) var(--ease-spring);
 }

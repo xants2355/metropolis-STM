@@ -85,8 +85,18 @@
 
 			<fieldset class="control">
 				<legend>OpenType</legend>
-				<label class="switch"><input type="checkbox" name="ss01" /><span class="switch-track" aria-hidden="true"></span><span>Single-storey <span class="ss01-demo">a</span></span></label>
-				<label class="switch"><input type="checkbox" name="tnum" /><span class="switch-track" aria-hidden="true"></span><span>Tabular figures</span></label>
+				<label class="switch"><input type="checkbox" name="ss01" /><span class="switch-track" aria-hidden="true"></span><span>Double-storey <span class="feature-demo" style="--features: 'ss01'">a</span></span></label>
+				<label class="switch"><input type="checkbox" name="ss02" /><span class="switch-track" aria-hidden="true"></span><span><span class="feature-demo" style="--features: 'ss02'">l</span> with tail</span></label>
+				<label class="switch"><input type="checkbox" name="tnum" /><span class="switch-track" aria-hidden="true"></span><span>Table numbers</span></label>
+			</fieldset>
+
+			<fieldset class="control">
+				<legend>Zero</legend>
+				<div class="segmented" role="radiogroup" aria-label="Zero">
+					<label><input type="radio" name="zero" value="plain" checked /><span>Plain</span></label>
+					<label><input type="radio" name="zero" value="slashed" /><span>Slashed</span></label>
+					<label><input type="radio" name="zero" value="dotted" /><span>Dotted</span></label>
+				</div>
 			</fieldset>
 
 			<fieldset class="control">

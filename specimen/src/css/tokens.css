@@ -18,7 +18,7 @@
 	--shadow: 0 1px 0 rgba(21, 23, 27, 0.06),
 		0 12px 32px -12px rgba(21, 23, 27, 0.22);
 	--focus: #2563eb;
-	--font: "Metropolis-Regular", system-ui, sans-serif;
+	--font: "MetropolisSTM-Regular", system-ui, sans-serif;
 	--mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 	--space-1: 4px;
 	--space-2: 8px;

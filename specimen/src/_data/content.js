@@ -3,9 +3,9 @@
 
 module.exports = {
 	// Hero. The big word responds to the pointer, so keep it short.
-	hero: "Metropolis",
+	hero: "Metropolis STM",
 	tagline:
-		"A variable version of Chris Simpson’s geometric sans, in roman and italic.",
+		"A geometric sans with a single-storey a. Five weights, each with an italic.",
 
 	// Playground. The first sample loads with the page; the rest are chips.
 	samples: [
@@ -30,11 +30,13 @@ module.exports = {
 		}
 	],
 
-	// Weights. Each of the nine rows sets this line at its own weight.
+	// Weights. Each of the five rows sets this line at its own weight.
 	waterfall: "Skyline at dusk, 21 floors up",
 
 	// Features. The words each demonstration is set in.
 	ss01: "A salad of avocado and a banana",
+	ss02: "Illustrated by Will and Bill",
+	zero: "10:00, room 2070",
 	tnumRows: [
 		["Rent", "1,200.00"],
 		["Groceries", "348.17"],
